@@ -1,9 +1,9 @@
 ---
 name: harvard-academic-writer
 description: >-
-  Create or revise Indonesian or English academic makalah, journal manuscripts, research papers and technical or academic reports using Harvard author-date citations, evidence-backed writing and editable document templates.
+  Create or revise makalah, jurnal, academic research papers and technical reports in Indonesian or English with Harvard author-date citations and evidence-backed templates. Use for writing, not citation-only audit.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Harvard Academic Writer
@@ -27,3 +27,6 @@ Harvard is an author-date referencing family, not a universal layout. Use instit
 
 ## Deliverable
 Document plus concise verification note: chosen variant/template, sources verified/unverified, unresolved evidence, output formats created, layout checks and readiness (DRAFT / REVIEW / READY FOR USER REVIEW). Never confuse ready for review with accepted publication.
+
+## Evidence and output integrity
+For each material claim, record exact evidence scope (full text, relevant excerpt, abstract only, metadata only, or unavailable), access date if actually accessed, and source version. Check publisher corrections/retractions for central references when tools permit; do not imply absence of a record guarantees validity. A real DOI does not prove a claim. Flag unsupported numbers and causal conclusions, and never generate synthetic results as empirical evidence. For literature review describe search, inclusion/exclusion and limitations; do not imply exhaustive or systematic coverage unless documented. Check any DOI and author/year against publisher/registry and reconcile references after edits. Word templates are distributed separately in the repository's templates folder; use only if actually accessible, otherwise use included Markdown or institutional template. Do not treat a draft layout as a final university/publisher template. If export, source verification or rendering is unavailable, explicitly label that step NOT VERIFIED and keep the deliverable at DRAFT/REVIEW.

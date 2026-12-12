@@ -1,9 +1,9 @@
 ---
 name: agentic-safety-auditor
 description: >-
-  Review agentic AI security, tool authorization, prompt injection, privilege boundaries, sandboxing, memory isolation, secrets, budgets, and supervisor or kill-switch behavior. Use for threat models and defensive code audits.
+  Defensive audit of agentic AI authorization, prompt injection, sandbox, memory, secrets, budgets and supervisor; audit keamanan agent. Use for threat models and evidence-based security review, not ordinary implementation.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Agentic Safety Auditor
@@ -22,3 +22,6 @@ Defensive review of user-authorized systems only. Default read-only, no attack o
 
 ## Output
 Threat model; finding table (ID, severity, confidence, evidence, effect, fix, regression); release gate GO / GO WITH CONDITIONS / NO-GO / INSUFFICIENT EVIDENCE; explicit scope and caveats. Read `references/security-gates.md` for detailed checklist if available.
+
+## Adversarial verification and release policy
+Review skill/plugin supply chain and version drift, indirect prompt injection, memory poisoning, confused-deputy authorization, chained tool calls and cross-agent delegation. Inspect actual enforcement before trusting model output, UI state or reported results. Verify strict schemas including missing fields, non-boolean truthy values and unknown state; test at the real boundary using harmless local fixtures when authorized. A confirmed material authorization bypass (high or critical) means NO-GO for affected live scope; absent access to a critical boundary means INSUFFICIENT EVIDENCE, not GO. Log what was tested, coverage limitations, reproduction prerequisites and independent retest requirements. Never send discovered secrets or exploit external targets. No prompt-only defense guarantees security.

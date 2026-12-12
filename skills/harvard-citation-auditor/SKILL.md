@@ -1,9 +1,9 @@
 ---
 name: harvard-citation-auditor
 description: >-
-  Audit Harvard author-date citations and references, verify bibliographic metadata, DOI or URL, quotation locators, evidence-to-claim alignment and academic integrity in papers or reports.
+  Audit Harvard author-date references, quotations, DOI, metadata and claim-evidence alignment; cek sitasi, daftar pustaka dan sumber makalah/jurnal. Use for citation verification, not drafting a full document.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Harvard Citation Auditor
@@ -20,3 +20,6 @@ metadata:
 Table: ID, location, issue, severity, evidence, correction, verification status. Counts: citation occurrences, unique keys, reference entries, orphan/unused, metadata verified, content verified, unresolved (only if actually counted; otherwise unknown). Final status: PASS WITHIN REVIEWED SCOPE / NEEDS REVISION / INSUFFICIENT EVIDENCE. Use `assets/evidence-ledger.csv` if available; never populate it with invented sources.
 
 Reference guides: https://www.uwe.ac.uk/study/study-support/study-skills/referencing/cite-them-right-harvard and https://library-guides.ucl.ac.uk/harvard/authors .
+
+## Verification policy
+Resolve persistent identifier through publisher or registry where available, compare title, authors, year, venue and version, then inspect the relevant content and locator. Check correction/retraction status for material references using publisher/Crossmark when available; mark update status UNKNOWN if not checked. Metadata valid but content absent is not full validation. Abstract evidence can support only claims directly stated there, not methods, numerical details or generalization beyond it. Flag invented page numbers, untraceable secondary citations, inaccessible full text and ambiguous author/year; never replace a source merely because its title sounds similar. Give per-claim verification coverage and distinguish confirmed mismatch from unavailable evidence. If a core claim is unsupported, verdict NEEDS REVISION or INSUFFICIENT EVIDENCE, even if formatting is perfect. Report what was not checked.
