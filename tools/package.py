@@ -1,21 +1,54 @@
-"""Build uploadable ZIPs (one skill per archive), locally without dependencies."""
+"""Create deterministic, text-only native skill ZIPs; DOCX templates stay separate."""
 from pathlib import Path
+import hashlib
+import json
+import os
+import tempfile
 import zipfile
-import subprocess
-import sys
+from validate import ROOT, main as validate, validate_skill
 
-root = Path(__file__).resolve().parents[1]
-subprocess.run([sys.executable, str(root / "tools/validate.py")], check=True)
-dist = root / "dist"
-dist.mkdir(exist_ok=True)
-for folder in sorted((root / "skills").iterdir()):
-    if not (folder / "SKILL.md").is_file():
-        continue
-    target = dist / (folder.name + ".zip")
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in sorted(folder.rglob("*")):
-            if f.is_file() and not f.is_symlink() and not any(p.startswith(".") or p == "__pycache__" for p in f.relative_to(folder).parts):
-                z.write(f, f.relative_to(folder).as_posix())
-    with zipfile.ZipFile(target) as z:
-        assert z.testzip() is None and z.namelist().count("SKILL.md") == 1
-    print(target.relative_to(root))
+
+def pack(folder, target):
+    version, files = validate_skill(folder)
+    fd, name = tempfile.mkstemp(dir=target.parent, prefix='.pack-')
+    os.close(fd)
+    temp = Path(name)
+    try:
+        with zipfile.ZipFile(temp, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            for path in files:
+                entry = zipfile.ZipInfo(path.relative_to(folder).as_posix(), (1980,1,1,0,0,0))
+                entry.create_system = 3
+                entry.external_attr = 0o100644 << 16
+                z.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+        with zipfile.ZipFile(temp) as z:
+            if z.testzip() or z.namelist().count('SKILL.md') != 1:
+                raise ValueError('invalid output archive')
+        digest = hashlib.sha256(temp.read_bytes()).hexdigest()
+        os.replace(temp, target)
+        return {'file': target.name, 'version': version, 'sha256': digest, 'bytes': target.stat().st_size}
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def main(root=ROOT):
+    if validate(root):
+        return 1
+    dist = root / 'dist'
+    if dist.is_symlink():
+        raise ValueError('dist must not be a symlink')
+    dist.mkdir(exist_ok=True)
+    records = []
+    for folder in sorted((root / 'skills').iterdir()):
+        record = pack(folder, dist / (folder.name + '.zip'))
+        records.append(record)
+        print(record['file'], record['sha256'])
+    fd, name = tempfile.mkstemp(dir=dist, prefix='.manifest-')
+    with os.fdopen(fd, 'w', encoding='utf-8') as out:
+        json.dump(records, out, indent=2, sort_keys=True)
+        out.write('\n')
+    os.replace(name, dist / 'manifest.json')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
