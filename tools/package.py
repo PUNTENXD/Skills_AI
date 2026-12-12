@@ -37,8 +37,14 @@ def main(root=ROOT):
     if dist.is_symlink():
         raise ValueError('dist must not be a symlink')
     dist.mkdir(exist_ok=True)
+    folders = sorted((root / 'skills').iterdir())
+    expected = {folder.name + '.zip' for folder in folders}
+    stale = sorted(p.name for p in dist.glob('*.zip') if p.name not in expected)
+    if stale:
+        print('FAIL: move stale archives out of dist before packaging: ' + ', '.join(stale))
+        return 1
     records = []
-    for folder in sorted((root / 'skills').iterdir()):
+    for folder in folders:
         record = pack(folder, dist / (folder.name + '.zip'))
         records.append(record)
         print(record['file'], record['sha256'])

@@ -38,8 +38,10 @@ class TestTooling(unittest.TestCase):
 
     def test_current(self): self.assertEqual(self.status(), 0)
     def test_future_version(self):
-        self.change('version: "1.1.0"','version: "2.7.3"')
-        self.assertEqual(validate_skill(self.folder)[0], '2.7.3')
+        current = validate_skill(self.folder)[0]
+        future = str(int(current.split('.')[0]) + 1) + '.0.0'
+        self.change(f'version: "{current}"', f'version: "{future}"')
+        self.assertEqual(validate_skill(self.folder)[0], future)
     def test_new_skill(self):
         new = self.folder.parent / 'new-skill'
         shutil.copytree(self.folder,new)
@@ -92,6 +94,11 @@ class TestTooling(unittest.TestCase):
         records=json.loads((self.root/'dist/manifest.json').read_text())
         self.assertEqual(len(records),len(list((self.root/'skills').iterdir())))
         for row in records: self.assertEqual(hashlib.sha256((self.root/'dist'/row['file']).read_bytes()).hexdigest(),row['sha256'])
+    def test_stale_archive(self):
+        dist=self.root/'dist'; dist.mkdir(); (dist/'retired.zip').write_bytes(b'old')
+        self.assertEqual(self.status(package),1)
+        self.assertEqual((dist/'retired.zip').read_bytes(),b'old')
+        self.assertFalse((dist/'manifest.json').exists())
     def test_invalid_no_dist(self):
         self.change('name: agentic-architect','name: wrong'); self.assertEqual(self.status(package),1); self.assertFalse((self.root/'dist').exists())
     def test_skills_root_symlink(self):

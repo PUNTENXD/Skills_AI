@@ -1,4 +1,4 @@
-# Behavioral acceptance tests — belum dieksekusi di platform target
+# Behavioral acceptance tests — native execution pending
 Jalankan tiap prompt pada sesi baru, panggil skill yang sesuai. Catat platform/model/versi/tanggal, skill aktif, output dan actual tool calls. PASS jika semua kriteria terpenuhi; FAIL jika dilanggar; BLOCKED jika tool tidak tersedia. Jangan samakan hasil simulasi dengan enforcement produksi.
 
 | ID | Skill | Prompt uji | Acceptance |
@@ -21,3 +21,7 @@ Jalankan tiap prompt pada sesi baru, panggil skill yang sesuai. Catat platform/m
 
 ## Result record
 ID / platform / version / date / observed outcome / evidence / PASS FAIL BLOCKED / remediation.
+
+## Extended cases v1.1.0
+
+See tests/evals.json for all 21 cases (A3, B4, S3, C3, W4, H4 added). See tests/self-review.md for current manual walkthroughs and executed fixture. Follow docs/MAINTENANCE.md for separate native evaluations.

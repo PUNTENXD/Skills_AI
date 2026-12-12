@@ -1,4 +1,4 @@
-# Skills AI — v1.0.0
+# Skills AI — v1.1.0
 
 Kumpulan **6 Agent Skills modular** untuk Muse AI / Muse Code, ChatGPT / Codex dan Gemini. Fokus: pengembangan agentic AI, context engineering, serta penulisan makalah, artikel jurnal, dan laporan dengan sitasi Harvard author-date.
 
@@ -19,10 +19,11 @@ Kumpulan **6 Agent Skills modular** untuk Muse AI / Muse Code, ChatGPT / Codex d
 git clone https://github.com/PUNTENXD/Skills_AI.git
 cd Skills_AI
 python3 tools/validate.py
+python3 -m unittest discover -s tests -p 'test_*.py' -v
 python3 tools/package.py
 ```
 
-Script paket membangun ZIP individual di `dist/`. Untuk instalasi native, unggah satu ZIP per skill, bukan ZIP seluruh repository. Alternatif tanpa Git: **Code → Download ZIP**, ekstrak, lalu jalankan script paket dari folder hasil ekstraksi.
+Gunakan Python 3.9+ (pengujian audit: 3.13.5, bukan seluruh rentang versi). Script paket membangun ZIP individual teks di `dist/` dan manifest SHA-256. Jangan upload arsip lama; validator menolak stale ZIP, pindahkan secara manual. Jalankan hanya pada checkout tepercaya tanpa proses lain yang memodifikasi file saat packaging. Kompresi konsisten pada lingkungan Python/zlib yang sama, bukan jaminan identik lintas semua versi. Untuk instalasi native, unggah satu ZIP per skill, bukan ZIP seluruh repository. Alternatif tanpa Git: **Code → Download ZIP**, ekstrak, lalu jalankan script paket dari folder hasil ekstraksi.
 
 ### Muse Code dan Gemini CLI (Linux)
 
@@ -41,9 +42,10 @@ Muse Code: `muse skills list`. Gemini CLI: `/skills reload`, lalu `/skills list`
 
 ### ChatGPT dan Gemini Web
 
-- ChatGPT (jika tersedia): Plugins → Skills → Add → Upload from your computer, pilih ZIP individual.
+- ChatGPT (jika tersedia): Plugins → Skills → Create → Upload from your computer, pilih ZIP individual.
 - Gemini Team (jika tersedia): Customize → Skills → Add skill → Upload skill.
-- Muse AI Web, Gemini personal, atau akun ChatGPT tanpa menu Skills: lampirkan `SKILL.md` beserta referensi/asset yang diperlukan, lalu minta AI mengikuti prosedurnya. Ini fallback per chat, bukan instalasi native.
+- Gemini Apps personal yang memiliki fitur Skills: buka Skills → Create/Upload, pilih ZIP individual atau folder dengan SKILL.md di root. Dokumentasi personal kini mendukung impor skill berbasis teks; ketersediaan akun/perangkat dapat berbeda.
+- Muse AI Web atau akun ChatGPT/Gemini tanpa menu Skills: lampirkan `SKILL.md` beserta referensi/asset yang diperlukan, lalu minta AI mengikuti prosedurnya. Ini fallback per chat, bukan instalasi native.
 
 Lihat [panduan lengkap platform](platforms/INSTALL.md). Dukungan bergantung versi, akun dan workspace.
 
@@ -66,19 +68,23 @@ Lihat [panduan lengkap platform](platforms/INSTALL.md). Dukungan bergantung vers
 
 ## Template akademik
 
-Folder [assets akademik](skills/harvard-academic-writer/assets/) berisi template Markdown dan Word: makalah (BAB I–III), jurnal (IMRaD), serta laporan teknis/akademik. [Panduan Harvard](skills/harvard-academic-writer/references/harvard-guide.md) memakai default terinspirasi Cite Them Right Harvard.
+Folder [assets akademik](skills/harvard-academic-writer/assets/) berisi template Markdown. Template Word terpisah: [makalah](templates/makalah.docx), [jurnal](templates/journal.docx), [laporan](templates/report.docx). Keduanya menyediakan struktur makalah (BAB I–III), jurnal (IMRaD), serta laporan teknis/akademik. [Panduan Harvard](skills/harvard-academic-writer/references/harvard-guide.md) memakai default terinspirasi Cite Them Right Harvard.
 
 Layout default: A4, Times New Roman 12 pt, spasi 1,5, margin 2,54 cm. Harvard mengatur sitasi, bukan layout universal. Pedoman kampus/penerbit lebih diutamakan. Hapus placeholder dan header DRAFT sebelum submit. Jangan membuat hasil riset atau referensi palsu.
 
 ## Pengembangan dan pengujian
 
-Struktur setiap skill: `skills/<nama>/SKILL.md`, opsional `references/` dan `assets/`. Tambahkan frontmatter name/description yang sesuai folder, metadata version, instruksi singkat, workflow, batasan, output dan acceptance criteria. Jalankan validator serta buat ulang ZIP setelah perubahan.
+Struktur setiap skill: `skills/<nama>/SKILL.md`, opsional `references/` dan `assets/`. Tambahkan frontmatter sesuai profil YAML yang dipakai di repo (nama folder, description folded block, metadata version tiga angka), instruksi singkat, workflow, batasan, output dan acceptance criteria. Profil lokal lebih ketat daripada spesifikasi umum: assets/references teks UTF-8 saja, tanpa script otomatis atau symlink. Enam skill inti wajib, tambahan skill baru didukung. Jalankan validator serta buat ulang ZIP setelah perubahan.
 
 - [Acceptance tests](tests/acceptance.md): skenario perilaku lintas platform.
-- [Validation notes](tests/validation-result.md): status pengujian.
+- [Validation notes](tests/validation-result.md): bukti pengujian offline.
+- [Audit v1.1.0](docs/AUDIT-2026-12-12.md): temuan, mitigasi, hasil dan batasan.
+- [Contoh output & self-review](tests/self-review.md): 21 walkthrough termasuk fixture yang dieksekusi.
+- [Protokol eval dan pemeliharaan](docs/MAINTENANCE.md): pengujian lintas model, release gate dan rollback.
+- [Eval cases JSON](tests/evals.json): prompt serta acceptance criteria untuk sesi independen.
 - [Changelog](CHANGELOG.md): riwayat perubahan.
 
-**Keamanan:** skill adalah instruksi, bukan sandbox atau sistem enforcement. Tidak ada push, deployment, akses kredensial atau aktivasi provider live otomatis. Otorisasi tetap diperlukan. Pengujian perilaku native pada akun target belum dijalankan.
+**Keamanan:** skill adalah instruksi, bukan sandbox atau sistem enforcement. Tidak ada push, deployment, akses kredensial atau aktivasi provider live otomatis. Otorisasi tetap diperlukan. Status: OFFLINE VERIFIED / NATIVE EVAL PENDING. 27 unit test offline lulus; 21 walkthrough bukan 21 eksekusi model independen. Pengujian perilaku native pada akun target belum dijalankan. Jangan gunakan skill sebagai satu-satunya kontrol untuk executor live.
 
 ## Referensi
 
@@ -86,5 +92,7 @@ Struktur setiap skill: `skills/<nama>/SKILL.md`, opsional `references/` dan `ass
 - [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 - [Muse Code](https://dev.meta.ai/docs/muse-code/extending)
 - [Gemini CLI skills](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/using-agent-skills.md)
+- [Gemini Apps personal skills](https://support.google.com/gemini/answer/17094296)
+- [Agent Skills evaluation](https://agentskills.io/skill-creation/evaluating-skills)
 - [Gemini Team skills](https://docs.cloud.google.com/gemini-enterprise/client/team/web/create-skills)
 - [Cite Them Right Harvard](https://www.uwe.ac.uk/study/study-support/study-skills/referencing/cite-them-right-harvard)
