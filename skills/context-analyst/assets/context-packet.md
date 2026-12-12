@@ -1,0 +1,14 @@
+# Context packet
+- Snapshot date/time (if known) / source range:
+- Objective / current request:
+- Hard constraints / permissions / non-goals:
+- Current state (verified vs reported):
+- Decisions + reason + evidence:
+- Artifacts and exact identifiers:
+- Tests (observed/reported/not run):
+- Contradictions / unknowns:
+- Open tasks / blockers / approval pending:
+- Next actions (max 3, priority):
+- Handoff acceptance / stop condition:
+- Source pointers (path:line, message, link, timestamp):
+- Redactions and omissions:

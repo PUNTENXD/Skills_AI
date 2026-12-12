@@ -1,0 +1,13 @@
+# Implementation checkpoint
+- Task / approved scope:
+- Baseline commit, branch, runtime:
+- Preexisting working-tree changes preserved:
+- Files changed (path, reason, evidence):
+- Acceptance criteria and outcome:
+- Tests (exact command, exit code, pass/fail/skip/cancel counts or unknown):
+- Benchmarks (workload, sample size, before/after, caveats):
+- Safety mode / provider mode / permissions (observed or unknown):
+- Known gaps and failure cases:
+- Rollback (specific files or patch; no destructive command without approval):
+- Status: READY_FOR_REVIEW | BLOCKED
+- Push/deploy/live changes: none unless explicitly authorized; report actual state.
